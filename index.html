@@ -381,21 +381,6 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .me .personal .heart { color: var(--red); text-shadow: 0 0 20px rgba(227,32,63,.6); }
 
 /* ============================================================
-   FAMILY IN — the agency
-============================================================ */
-.fam { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.fam .logo-pill { margin-top: -20px; }
-.fam .logo-pill img { height: 84px; }
-.fam h1 { font-size: 56px; margin-top: 30px; text-align: center; }
-.fam .kind { font-size: 30px; font-weight: 300; color: var(--muted); margin-top: 10px; text-align: center; }
-.fam .kind b { color: #fff; font-weight: 800; }
-.fam-row { display: flex; justify-content: center; gap: 50px; margin-top: 60px; }
-.fam-card { width: 520px; padding: 40px 40px; display: flex; align-items: center; gap: 28px; }
-.fam-card .badge { flex: 0 0 84px; width: 84px; height: 84px; border-radius: 22px; }
-.fam-card .badge svg { width: 42px; height: 42px; }
-.fam-card h3 { font-size: 36px; line-height: 1.2; }
-
-/* ============================================================
    NUMBER — half a percent
 ============================================================ */
 .number .head h1 { font-size: 84px; font-weight: 900; }
@@ -587,15 +572,51 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
     </div>
   </section>
 
-  <!-- ===================== FAMILY IN — the agency ===================== -->
-  <section class="slide fam" id="fam" data-mood="0">
-    <div class="logo-pill rise" style="--d:.1"><img src="assets/familyin-logo.svg" alt="פמילי אין"></div>
-    <h1 class="rise" style="--d:.35">פמילי אין</h1>
-    <div class="kind rise" style="--d:.5">סוכנות <b>בוטיק</b> לביטוח</div>
-    <div class="fam-row">
-      <div class="fam-card glass rise" style="--d:.8"><div class="badge"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l5-5 3 3 6-7"/><path d="M15 7h4v4"/></svg></div><h3>תכנון פנסיה, פיננסים ופרישה</h3></div>
-      <div class="fam-card glass rise" style="--d:1.0"><div class="badge"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>ניהול סיכונים</h3></div>
+  <!-- ===================== ORBIT — Family In, the family at the centre ===================== -->
+  <section class="slide s2" id="orbit" data-mood="1">
+    <div class="head rise" style="--d:0">
+      <h1>פמילי אין: <span class="grad-text">המשפחה שלכם במרכז</span></h1>
+      <p>סוכנות בוטיק שרואה את התמונה הכלכלית והביטוחית של המשפחה כולה</p>
     </div>
+
+    <svg class="orbit-svg" viewBox="0 0 1600 900" aria-hidden="true">
+      <defs>
+        <linearGradient id="lineGrad" x1="0" x2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9CC3FF"/>
+        </linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g class="spin-slow"><ellipse class="ring-faint" cx="800" cy="490" rx="400" ry="170"/></g>
+      <ellipse class="ring" id="ring" cx="800" cy="490" rx="560" ry="218" pathLength="1"/>
+      <path class="ln" d="M911 459 Q1010 420 1110 402" pathLength="1"/>
+      <path class="ln" d="M689 459 Q590 420 490 402" pathLength="1"/>
+      <path class="ln" d="M911 521 Q1010 560 1110 578" pathLength="1"/>
+      <path class="ln" d="M689 521 Q590 560 490 578" pathLength="1"/>
+    </svg>
+
+    <div class="core rise" style="--d:.3"><span>המשפחה<br>שלכם</span></div>
+
+    <div class="node" style="left:1310px; top:400px">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 4v3M4.9 7.9l2.1 2.1M19.1 7.9 17 10M2 13h2M20 13h2"/></svg></div>
+      <div><h3>פנסיה ופרישה</h3><p>קרנות פנסיה, ביטוחי מנהלים, קופות גמל וקרנות השתלמות</p></div>
+    </div>
+    <div class="node" style="left:290px; top:400px">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l5-5 3 3 6-7"/><path d="M15 7h4v4"/></svg></div>
+      <div><h3>תכנון פיננסי</h3><p>מה עושים עם כסף פנוי, חיסכון לילדים, והתאמה למטרות שלכם</p></div>
+    </div>
+    <div class="node" style="left:1310px; top:580px">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div><h3>הגנה על המשפחה</h3><p>מחלה, פטירה, אובדן כושר עבודה, ואילו כיסויים קיימים</p></div>
+    </div>
+    <div class="node" style="left:290px; top:580px">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11h2l1-2 1.5 4 1-2h1.5"/></svg></div>
+      <div><h3>רגעי האמת</h3><p>תביעות ומימוש זכויות, כולל תאונות אישיות וסיעוד</p></div>
+    </div>
+
+    <div class="summary" id="summary">חשוב לנו שתבינו <b>מה יש לכם</b>, ושתדעו <b>למי לפנות כשצריך</b>.</div>
   </section>
 
   <!-- ===================== NUMBER — half a percent ===================== -->
@@ -668,53 +689,6 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
       <div class="chip glass rise" style="--d:1.45">יש בו הגנה ביטוחית מובנית<span class="qm">?</span></div>
     </div>
     <div class="punch">ומה <b class="red">יש לכם?</b></div>
-  </section>
-
-  <!-- ===================== SLIDE 2 ===================== -->
-  <section class="slide s2" id="orbit" data-mood="1">
-    <div class="head rise" style="--d:0">
-      <h1>מה אנחנו עושים עבורכם?</h1>
-      <p>אנחנו מסתכלים על התמונה הכלכלית והביטוחית של המשפחה כולה</p>
-    </div>
-
-    <svg class="orbit-svg" viewBox="0 0 1600 900" aria-hidden="true">
-      <defs>
-        <linearGradient id="lineGrad" x1="0" x2="1">
-          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9CC3FF"/>
-        </linearGradient>
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="3" result="b"/>
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-      <g class="spin-slow"><ellipse class="ring-faint" cx="800" cy="490" rx="400" ry="170"/></g>
-      <ellipse class="ring" id="ring" cx="800" cy="490" rx="560" ry="218" pathLength="1"/>
-      <path class="ln" d="M911 459 Q1010 420 1110 402" pathLength="1"/>
-      <path class="ln" d="M689 459 Q590 420 490 402" pathLength="1"/>
-      <path class="ln" d="M911 521 Q1010 560 1110 578" pathLength="1"/>
-      <path class="ln" d="M689 521 Q590 560 490 578" pathLength="1"/>
-    </svg>
-
-    <div class="core rise" style="--d:.3"><span>המשפחה<br>שלכם</span></div>
-
-    <div class="node" style="left:1310px; top:400px">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 4v3M4.9 7.9l2.1 2.1M19.1 7.9 17 10M2 13h2M20 13h2"/></svg></div>
-      <div><h3>פנסיה ופרישה</h3><p>קרנות פנסיה, ביטוחי מנהלים, קופות גמל וקרנות השתלמות</p></div>
-    </div>
-    <div class="node" style="left:290px; top:400px">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l5-5 3 3 6-7"/><path d="M15 7h4v4"/></svg></div>
-      <div><h3>תכנון פיננסי</h3><p>מה עושים עם כסף פנוי, חיסכון לילדים, והתאמה למטרות שלכם</p></div>
-    </div>
-    <div class="node" style="left:1310px; top:580px">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <div><h3>הגנה על המשפחה</h3><p>מחלה, פטירה, אובדן כושר עבודה, ואילו כיסויים קיימים</p></div>
-    </div>
-    <div class="node" style="left:290px; top:580px">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11h2l1-2 1.5 4 1-2h1.5"/></svg></div>
-      <div><h3>רגעי האמת</h3><p>תביעות ומימוש זכויות, כולל תאונות אישיות וסיעוד</p></div>
-    </div>
-
-    <div class="summary" id="summary">חשוב לנו שתבינו <b>מה יש לכם</b>, ושתדעו <b>למי לפנות כשצריך</b>.</div>
   </section>
 
   <!-- ===================== STORIES — when planning meets real life ===================== -->
