@@ -407,9 +407,39 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .diff .sub { font-size: 26px; font-weight: 500; }
 .number .deposit { position: absolute; right: 170px; top: 280px; width: 600px; text-align: center; font-size: 26px; font-weight: 300; color: var(--muted); }
 .number .deposit b { color: #fff; font-weight: 800; }
-#monthly .deposit { top: 250px; }
-#monthly .diff { top: 380px; }
 .footnote { position: absolute; bottom: 44px; line-height: 1.5; left: 0; right: 0; text-align: center; font-size: 16px; font-weight: 300; color: rgba(238,244,255,.45); }
+
+/* ============================================================
+   COMPARE — two deposit examples on one slide
+============================================================ */
+.cmp-row { position: absolute; left: 110px; right: 110px; transition: opacity 1s var(--ease), filter 1s var(--ease); }
+.cmp-row.r1 { top: 205px; }
+.cmp-row.r2 { top: 495px; opacity: .18; filter: blur(2px); }
+.cmp-row.r2.on { opacity: 1; filter: none; }
+.cmp-title { font-size: 28px; font-weight: 300; margin-bottom: 18px; }
+.cmp-title b { font-weight: 800; }
+.cmp-title .tot { color: var(--muted); font-size: 22px; margin-right: 14px; }
+.cmp-body { display: grid; grid-template-columns: 1fr 400px; gap: 40px; align-items: center; }
+.hb { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 20px; height: 64px; }
+.hb-lbl { font-size: 21px; color: var(--muted); }
+.hb-lbl b { color: #fff; font-size: 27px; font-weight: 800; margin-left: 8px; }
+.hb-track { position: relative; height: 46px; }
+.hb-fill {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 0; border-radius: 8px 23px 23px 8px;
+  background: linear-gradient(270deg, var(--blue) 0%, var(--blue-2) 65%, #cfe1ff 100%);
+  box-shadow: 0 0 36px rgba(120,170,255,.45); transition: width 2s var(--ease);
+}
+.hb.bank .hb-fill { background: linear-gradient(270deg, rgba(26,74,154,.65), rgba(47,111,214,.6) 65%, rgba(207,225,255,.6)); box-shadow: none; }
+.hb-val {
+  position: absolute; top: 50%; transform: translateY(-50%); margin-right: 18px; white-space: nowrap; direction: ltr;
+  font-size: 28px; font-weight: 800; opacity: 0; transition: opacity .8s ease .4s, right 2s var(--ease);
+}
+.cmp-row.grown .hb-val { opacity: 1; }
+.cmp-diff { padding: 22px 26px; text-align: center; opacity: 0; transform: scale(.92); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
+.cmp-diff.on { opacity: 1; transform: none; }
+.cmp-diff .lbl { font-size: 22px; font-weight: 300; color: var(--muted); }
+.cmp-diff .big { font-size: 66px; font-weight: 900; line-height: 1.1; white-space: nowrap; direction: ltr; text-shadow: 0 0 40px rgba(227,32,63,.5); }
+.cmp-diff .big .cur { color: var(--red); }
 
 /* ============================================================
    QUESTIONS — the questions Sunny asks
@@ -621,23 +651,32 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
     <div class="summary" id="summary">שאלה שתשאלו את עצמכם: <b>האם יש לכם מישהו שרואה את התמונה המלאה?</b></div>
   </section>
 
-  <!-- ===================== MONTHLY — same comparison, monthly deposits ===================== -->
-  <section class="slide number" id="monthly" data-mood="4">
-    <div class="head rise" style="--d:0">
+  <!-- ===================== COMPARE — two deposit examples ===================== -->
+  <section class="slide compare" id="compare" data-mood="4">
+    <div class="head rise" style="--d:0; top:50px">
       <h1 class="grad-text">אותו כסף. תוצאה אחרת.</h1>
-      <p>ועכשיו, עם הפקדה חודשית</p>
     </div>
-    <div class="deposit rise" style="--d:.4"><b>500,000 ₪</b> בהתחלה + <b>5,000 ₪</b> בחודש, ל-<b>20 שנה</b><br>סה"כ הופקדו <b>1,700,000 ₪</b></div>
-    <div class="bars">
-      <div class="bar-col"><div class="bar-val"><span class="count" data-to="4604516">0</span> ₪</div><div class="bar" data-h="370"></div><div class="bar-lbl"><b>7.2%</b>מסלול כללי*</div></div>
-      <div class="bar-col"><div class="bar-val"><span class="count" data-to="2914770">0</span> ₪</div><div class="bar b2" data-h="234"></div><div class="bar-lbl"><b>4%</b>פיקדון בבנק*</div></div>
+    <div class="cmp-row r1">
+      <div class="cmp-title"><b>500,000 ₪</b> סכום התחלתי, ל-<b>20 שנה</b></div>
+      <div class="cmp-body">
+        <div>
+          <div class="hb"><div class="hb-lbl"><b>7.2%</b>מסלול כללי*</div><div class="hb-track"><div class="hb-fill" data-w="227"></div><div class="hb-val" data-w="227"><span class="count" data-to="2008472">0</span> ₪</div></div></div>
+          <div class="hb bank"><div class="hb-lbl"><b>4%</b>פיקדון בבנק*</div><div class="hb-track"><div class="hb-fill" data-w="124"></div><div class="hb-val" data-w="124"><span class="count" data-to="1095562">0</span> ₪</div></div></div>
+        </div>
+        <div class="cmp-diff glass"><div class="lbl">ההפרש</div><div class="big"><span class="count" data-to="912910">0</span> <span class="cur">₪</span></div></div>
+      </div>
     </div>
-    <div class="diff glass">
-      <div class="lbl">ההפרש</div>
-      <div class="big"><span class="count" data-to="1689745">0</span> <span class="cur">₪</span></div>
-      <div class="sub">מאותן הפקדות בדיוק</div>
+    <div class="cmp-row r2">
+      <div class="cmp-title"><b>500,000 ₪</b> בהתחלה + <b>5,000 ₪</b> בחודש, ל-<b>20 שנה</b><span class="tot">סה"כ הופקדו 1,700,000 ₪</span></div>
+      <div class="cmp-body">
+        <div>
+          <div class="hb"><div class="hb-lbl"><b>7.2%</b>מסלול כללי*</div><div class="hb-track"><div class="hb-fill" data-w="520"></div><div class="hb-val" data-w="520"><span class="count" data-to="4604516">0</span> ₪</div></div></div>
+          <div class="hb bank"><div class="hb-lbl"><b>4%</b>פיקדון בבנק*</div><div class="hb-track"><div class="hb-fill" data-w="329"></div><div class="hb-val" data-w="329"><span class="count" data-to="2914770">0</span> ₪</div></div></div>
+        </div>
+        <div class="cmp-diff glass"><div class="lbl">ההפרש</div><div class="big"><span class="count" data-to="1689745">0</span> <span class="cur">₪</span></div></div>
+      </div>
     </div>
-    <div class="footnote">* תשואה ממוצעת לשנה: מסלול כללי ב-27 השנים האחרונות, פיקדון בבנק 4%. ריבית דריבית חודשית לפי התשואה השנתית, לפני מס ודמי ניהול.<br>המחשה בלבד. תשואת עבר אינה מעידה על תשואה בעתיד, ואין לראות בכך המלצה.</div>
+    <div class="footnote">* תשואה ממוצעת לשנה: מסלול כללי ב-27 השנים האחרונות, פיקדון בבנק 4%. ריבית דריבית, לפני מס ודמי ניהול.<br>המחשה בלבד. תשואת עבר אינה מעידה על תשואה בעתיד, ואין לראות בכך המלצה.</div>
   </section>
 
   <!-- ===================== QUESTIONS — the questions Sunny asks ===================== -->
@@ -929,6 +968,14 @@ const growBars = id => () => {
   bars.querySelectorAll('.count').forEach(c => countUp(c, 2200));
 };
 const showDiff = id => () => { const d = $(id).querySelector('.diff'); d.classList.add('on'); countUp(d.querySelector('.count'), 1800); };
+const cmpRows = () => $('compare').querySelectorAll('.cmp-row');
+const growRow = i => () => {
+  const r = cmpRows()[i]; r.classList.add('on', 'grown');
+  r.querySelectorAll('.hb-fill').forEach(f => f.style.width = f.dataset.w + 'px');
+  r.querySelectorAll('.hb-val').forEach(v => v.style.right = v.dataset.w + 'px');
+  r.querySelectorAll('.hb .count').forEach(c => countUp(c, 2000));
+};
+const diffRow = i => () => { const d = cmpRows()[i].querySelector('.cmp-diff'); d.classList.add('on'); countUp(d.querySelector('.count'), 1600); };
 const resetCompare = id => () => {
   const sec = $(id), bars = sec.querySelector('.bars');
   bars.classList.remove('on'); bars.querySelectorAll('.bar').forEach(b => b.style.height = '0px');
@@ -972,7 +1019,7 @@ const steps = {
     $('why').querySelectorAll('.path-card')[i].classList.add('lit');
     if (i === 2) $('pathLine').style.transform = 'scaleX(1)';
   }),
-  monthly: [growBars('monthly'), showDiff('monthly')],
+  compare: [growRow(0), diffRow(0), growRow(1), diffRow(1)],
   questions: [punch('questions')],
   players: [() => $('playersRow').classList.add('focus'), punch('players')],
   products: [punch('products')],
@@ -984,7 +1031,11 @@ const steps = {
 const clearPunch = id => $(id).querySelector('.punch').classList.remove('on');
 const resets = {
   why: () => { $('why').querySelectorAll('.path-card').forEach(c => c.classList.remove('lit')); $('pathLine').style.transform = ''; },
-  monthly: resetCompare('monthly'),
+  compare: () => $('compare').querySelectorAll('.cmp-row').forEach(r => {
+    r.classList.remove('on', 'grown'); r.querySelectorAll('.hb-fill').forEach(f => f.style.width = '0px');
+    r.querySelectorAll('.hb-val').forEach(v => v.style.right = '0px');
+    r.querySelector('.cmp-diff').classList.remove('on'); r.querySelectorAll('.count').forEach(resetCount);
+  }),
   questions: () => clearPunch('questions'),
   players: () => { $('playersRow').classList.remove('focus'); clearPunch('players'); },
   products: () => clearPunch('products'),
