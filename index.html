@@ -381,22 +381,6 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .me .personal .heart { color: var(--red); text-shadow: 0 0 20px rgba(227,32,63,.6); }
 
 /* ============================================================
-   SHIFT — why now
-============================================================ */
-.shift-grid { position: absolute; top: 235px; left: 120px; right: 120px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; }
-.shift-row {
-  display: flex; align-items: center; gap: 28px; padding: 26px 30px; min-height: 170px;
-  opacity: .12; filter: blur(2px); transition: opacity 1s var(--ease), filter 1s var(--ease), box-shadow 1s;
-}
-.shift-row .num { font-size: 78px; font-weight: 900; line-height: 1; width: 110px; text-align: center; color: transparent; -webkit-text-stroke: 2px rgba(156,195,255,.9); }
-.shift-row h3 { font-size: 38px; line-height: 1.15; }
-.shift-row p { font-size: 22px; font-weight: 300; color: var(--muted); margin-top: 8px; }
-.shift-row.lit { opacity: 1; filter: none; box-shadow: 0 20px 50px rgba(0,0,0,.3), 0 0 60px rgba(120,170,255,.28); }
-.shift-row.lit .num { color: #fff; -webkit-text-stroke: 0; text-shadow: 0 0 36px rgba(156,195,255,.9); }
-.shift-row.past { opacity: .55; filter: none; }
-.shift .punch { top: 690px; font-size: 52px; }
-
-/* ============================================================
    NUMBER — half a percent
 ============================================================ */
 .number .head h1 { font-size: 84px; font-weight: 900; }
@@ -586,21 +570,6 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
       <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><p>העזרה למשפחה גילתה לי את הכוח שבתכנון ובקבלת החלטות</p></div>
       <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><p>מאז, התשוקה שלי היא לעזור למשפחות לבנות עתיד כלכלי בטוח יותר</p></div>
     </div>
-  </section>
-
-  <!-- ===================== SHIFT — why now ===================== -->
-  <section class="slide shift" id="shift" data-mood="1">
-    <div class="head rise" style="--d:0">
-      <h1>למה דווקא עכשיו?</h1>
-      <p>ארבעה דברים שהשתנו, ונוגעים בכל אחד ואחת מאיתנו</p>
-    </div>
-    <div class="shift-grid">
-      <div class="shift-row glass"><div class="num">01</div><div><h3>אנחנו חיים יותר</h3><p>והחיסכון צריך להספיק להרבה יותר שנים</p></div></div>
-      <div class="shift-row glass"><div class="num">02</div><div><h3>הפנסיה התקציבית נעלמה</h3><p>אף אחד כבר לא מבטיח לנו את גובה הקצבה</p></div></div>
-      <div class="shift-row glass"><div class="num">03</div><div><h3>עשרות מסלולי פרישה</h3><p>וכל בחירה משנה את הנטו החודשי</p></div></div>
-      <div class="shift-row glass"><div class="num">04</div><div><h3>המיסוי</h3><p>פטורים והטבות שקל מאוד לפספס</p></div></div>
-    </div>
-    <div class="punch">האחריות עברה מהמעסיק ומהמדינה, <b class="red">אליכם.</b></div>
   </section>
 
   <!-- ===================== NUMBER — half a percent ===================== -->
@@ -950,10 +919,6 @@ function countUp(el, ms = 2000) {
 }
 function resetCount(el) { cancelAnimationFrame(el._raf); el.textContent = '0'; }
 
-// shift: light the four changes one by one, then the punch line
-const shiftRows = $('shift').querySelectorAll('.shift-row');
-const lightShift = i => () => shiftRows.forEach((r, j) => { r.classList.toggle('lit', j === i); r.classList.toggle('past', j < i); });
-
 // number: bars grow, then the difference
 const bars = $('bars');
 function growBars() {
@@ -1000,7 +965,6 @@ const steps = {
     $('why').querySelectorAll('.path-card')[i].classList.add('lit');
     if (i === 2) $('pathLine').style.transform = 'scaleX(1)';
   }),
-  shift: [lightShift(0), lightShift(1), lightShift(2), lightShift(3), punch('shift')],
   number: [growBars, showDiff],
   questions: [punch('questions')],
   players: [() => $('playersRow').classList.add('focus'), punch('players')],
@@ -1013,7 +977,6 @@ const steps = {
 const clearPunch = id => $(id).querySelector('.punch').classList.remove('on');
 const resets = {
   why: () => { $('why').querySelectorAll('.path-card').forEach(c => c.classList.remove('lit')); $('pathLine').style.transform = ''; },
-  shift: () => { shiftRows.forEach(r => r.classList.remove('lit', 'past')); clearPunch('shift'); },
   number: () => {
     bars.classList.remove('on'); bars.querySelectorAll('.bar').forEach(b => b.style.height = '0px');
     $('diff').classList.remove('on'); $('number').querySelectorAll('.count').forEach(resetCount);
