@@ -453,6 +453,17 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .dot.active { width: 26px; border-radius: 6px; background: #fff; }
 .hint { position: fixed; bottom: 16px; right: 22px; font-size: 13px; color: rgba(238,244,255,.5); z-index: 20; transition: opacity 1s; }
 .hint.gone { opacity: 0; }
+.navbtn {
+  position: fixed; top: 50%; margin-top: -28px; width: 56px; height: 56px; border-radius: 50%; z-index: 25;
+  display: grid; place-items: center; cursor: pointer; opacity: .35; transition: opacity .3s;
+  background: rgba(8,22,56,.55); border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.navbtn:hover { opacity: 1; }
+.navbtn svg { width: 26px; height: 26px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#navPrev { right: 18px; }
+#navNext { left: 18px; }
+body.idle .navbtn { opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -724,7 +735,9 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 <div class="qr-zoom" id="qrZoom"><div class="box" id="qrZoomBox"></div><div class="cap">סרקו לקבלת דוח המסלקה הפנסיונית שלכם</div></div>
 <div class="progress" id="progress"></div>
 <div class="dots" id="dots"></div>
-<div class="hint" id="hint">רווח / חצים למעבר · F למסך מלא · Q להגדלת הקוד</div>
+<div class="hint" id="hint">קליק קדימה · קליק ימני אחורה · F מסך מלא</div>
+<button class="navbtn" id="navPrev" aria-label="אחורה"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="navbtn" id="navNext" aria-label="קדימה"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 
 <script>
 /* ============================================================
@@ -933,7 +946,12 @@ const resets = {
   checks: () => { checks.forEach(c => c.classList.remove('lit', 'past')); beam.classList.remove('on'); pool.classList.remove('on'); aimBeamIdle(); },
 };
 
-function go(i) {
+// play the current slide's steps up to (not including) step n
+function playTo(n) {
+  const s = steps[slides[cur].id] || [];
+  while (step < Math.min(n, s.length)) s[step++]();
+}
+function go(i, playAll) {
   if (i < 0 || i >= slides.length) return;
   slides[cur].classList.remove('visible');
   const r = resets[slides[i].id]; if (r) r();
@@ -942,13 +960,19 @@ function go(i) {
   target = moods[+slides[cur].dataset.mood] || moods[0];
   [...dotsEl.children].forEach((d, k) => d.classList.toggle('active', k === cur));
   progress.style.width = (slides.length > 1 ? cur / (slides.length - 1) * 100 : 100) + '%';
+  if (playAll) playTo(Infinity);
 }
 function next() {
   const s = steps[slides[cur].id];
   if (s && step < s.length) { s[step++](); return; }
   go(cur + 1);
 }
-function prevSlide() { go(cur - 1); }
+// back: undo the last reveal on this slide; at its start, return to the
+// previous slide as it was left (fully revealed)
+function prevSlide() {
+  if (step > 0) { const n = step - 1; go(cur); playTo(n); return; }
+  go(cur - 1, true);
+}
 
 slides.forEach((_, i) => {
   const d = document.createElement('div'); d.className = 'dot';
@@ -977,7 +1001,21 @@ document.addEventListener('keydown', e => {
   }
   else if (k.toLowerCase() === 'q' || k === '/') { if (cur === slides.length - 1) toggleQR(true); }
 });
-document.addEventListener('click', () => next());
+/* mouse: click = forward, right-click = back, on-screen arrows */
+let swiped = false;
+document.addEventListener('click', () => { if (swiped) { swiped = false; return; } next(); });
+document.addEventListener('contextmenu', e => { e.preventDefault(); prevSlide(); });
+document.getElementById('navPrev').addEventListener('click', e => { e.stopPropagation(); prevSlide(); });
+document.getElementById('navNext').addEventListener('click', e => { e.stopPropagation(); next(); });
+
+/* touch: swipe right = forward (Hebrew page turn), swipe left = back */
+let tx = null;
+addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 50) { swiped = true; setTimeout(() => swiped = false, 400); dx > 0 ? next() : prevSlide(); }
+});
 
 /* hide cursor & hint when idle */
 let idleT; const hint = document.getElementById('hint');
