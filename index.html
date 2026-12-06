@@ -349,6 +349,28 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .agenda .foot { position: absolute; bottom: 70px; left: 0; right: 0; text-align: center; font-size: 22px; font-weight: 300; color: var(--muted); }
 
 /* ============================================================
+   WHY — why this work chose me
+============================================================ */
+.why .lead { position: absolute; top: 200px; left: 0; right: 0; text-align: center; font-size: 46px; font-weight: 300; line-height: 1.2; }
+.why .lead b { font-weight: 900; }
+.path { position: absolute; top: 380px; left: 120px; right: 120px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 70px; }
+.path-line {
+  position: absolute; top: 379px; left: 300px; right: 300px; height: 2px;
+  background: linear-gradient(270deg, var(--light), #fff 50%, var(--light)); box-shadow: 0 0 16px rgba(156,195,255,.8);
+  transform: scaleX(0); transform-origin: right; transition: transform 1.2s var(--ease);
+}
+.path-card {
+  position: relative; padding: 0 30px 34px; text-align: center; min-height: 300px;
+  opacity: .12; filter: blur(2px); transform: translateY(14px);
+  transition: opacity 1.1s var(--ease), filter 1.1s var(--ease), transform 1.1s var(--ease), box-shadow 1.1s;
+}
+.path-card .badge { width: 92px; height: 92px; border-radius: 50%; margin: -46px auto 26px; box-shadow: 0 0 0 6px rgba(7,23,53,.9), 0 0 34px rgba(47,111,214,.7); }
+.path-card .badge svg { width: 42px; height: 42px; }
+.path-card p { font-size: 31px; font-weight: 500; line-height: 1.35; }
+.path-card.lit { opacity: 1; filter: none; transform: none; box-shadow: 0 20px 50px rgba(0,0,0,.3), 0 0 60px rgba(120,170,255,.28); }
+.path-card:last-child.lit .badge { background: linear-gradient(140deg, var(--red), #a3122b); box-shadow: 0 0 0 6px rgba(7,23,53,.9), 0 0 40px rgba(227,32,63,.7); }
+
+/* ============================================================
    ME — who is Sunny
 ============================================================ */
 .me-grid { position: absolute; top: 250px; left: 110px; right: 110px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
@@ -549,6 +571,20 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
       <div class="stop rise" style="--d:1.25"><div class="pt">3</div><h3>ירון דוויק</h3><div class="role">משנה למנכ"ל קבוצת פרופיט</div><div class="topic">איך להגדיל את הפנסיה שלך</div></div>
       <div class="stop rise" style="--d:1.5"><div class="pt">4</div><h3>כוכבית ארנון</h3><div class="role">מרצה ומנכ"לית חברת ייעוץ <bdi>CX</bdi></div><div class="topic">כלים פרקטיים ב-<bdi>AI</bdi> לבעלי עסקים</div></div>
       <div class="stop rise" style="--d:1.75"><div class="pt">5</div><h3>ורד חורי</h3><div class="role">מנכ"לית <bdi>Ewise</bdi></div><div class="topic">חיבורים עסקיים בלינקדאין</div><div class="tag">לסיום</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY — why this work chose me ===================== -->
+  <section class="slide why" id="why" data-mood="0">
+    <div class="head rise" style="--d:0">
+      <h1>למה העיסוק הזה בחר בי?</h1>
+    </div>
+    <div class="lead rise" style="--d:.5">חיפשתי עבודה זמנית, <b class="grad-text">מצאתי שליחות לחיים.</b></div>
+    <div class="path-line" id="pathLine"></div>
+    <div class="path">
+      <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><p>משבר כלכלי משפחתי הפך לנקודת מפנה</p></div>
+      <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><p>העזרה למשפחה גילתה לי את הכוח שבתכנון ובקבלת החלטות</p></div>
+      <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><p>מאז, התשוקה שלי היא לעזור למשפחות לבנות עתיד כלכלי בטוח יותר</p></div>
     </div>
   </section>
 
@@ -960,6 +996,10 @@ function aimBeamIdle() {
 
 // each click first plays the slide's steps, then moves on (keyed by slide id)
 const steps = {
+  why: [0, 1, 2].map(i => () => {
+    $('why').querySelectorAll('.path-card')[i].classList.add('lit');
+    if (i === 2) $('pathLine').style.transform = 'scaleX(1)';
+  }),
   shift: [lightShift(0), lightShift(1), lightShift(2), lightShift(3), punch('shift')],
   number: [growBars, showDiff],
   questions: [punch('questions')],
@@ -972,6 +1012,7 @@ const steps = {
 };
 const clearPunch = id => $(id).querySelector('.punch').classList.remove('on');
 const resets = {
+  why: () => { $('why').querySelectorAll('.path-card').forEach(c => c.classList.remove('lit')); $('pathLine').style.transform = ''; },
   shift: () => { shiftRows.forEach(r => r.classList.remove('lit', 'past')); clearPunch('shift'); },
   number: () => {
     bars.classList.remove('on'); bars.querySelectorAll('.bar').forEach(b => b.style.height = '0px');
