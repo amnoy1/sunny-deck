@@ -381,6 +381,21 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 .me .personal .heart { color: var(--red); text-shadow: 0 0 20px rgba(227,32,63,.6); }
 
 /* ============================================================
+   FAMILY IN — the agency
+============================================================ */
+.fam { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fam .logo-pill { margin-top: -20px; }
+.fam .logo-pill img { height: 84px; }
+.fam h1 { font-size: 56px; margin-top: 30px; text-align: center; }
+.fam .kind { font-size: 30px; font-weight: 300; color: var(--muted); margin-top: 10px; text-align: center; }
+.fam .kind b { color: #fff; font-weight: 800; }
+.fam-row { display: flex; justify-content: center; gap: 50px; margin-top: 60px; }
+.fam-card { width: 520px; padding: 40px 40px; display: flex; align-items: center; gap: 28px; }
+.fam-card .badge { flex: 0 0 84px; width: 84px; height: 84px; border-radius: 22px; }
+.fam-card .badge svg { width: 42px; height: 42px; }
+.fam-card h3 { font-size: 36px; line-height: 1.2; }
+
+/* ============================================================
    NUMBER — half a percent
 ============================================================ */
 .number .head h1 { font-size: 84px; font-weight: 900; }
@@ -569,6 +584,17 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
       <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><p>משבר כלכלי משפחתי הפך לנקודת מפנה</p></div>
       <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><p>העזרה למשפחה גילתה לי את הכוח שבתכנון ובקבלת החלטות</p></div>
       <div class="path-card glass"><div class="badge"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><p>מאז, התשוקה שלי היא לעזור למשפחות לבנות עתיד כלכלי בטוח יותר</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== FAMILY IN — the agency ===================== -->
+  <section class="slide fam" id="fam" data-mood="0">
+    <div class="logo-pill rise" style="--d:.1"><img src="assets/familyin-logo.svg" alt="פמילי אין"></div>
+    <h1 class="rise" style="--d:.35">פמילי אין</h1>
+    <div class="kind rise" style="--d:.5">סוכנות <b>בוטיק</b> לביטוח</div>
+    <div class="fam-row">
+      <div class="fam-card glass rise" style="--d:.8"><div class="badge"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l5-5 3 3 6-7"/><path d="M15 7h4v4"/></svg></div><h3>תכנון פנסיה, פיננסים ופרישה</h3></div>
+      <div class="fam-card glass rise" style="--d:1.0"><div class="badge"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>ניהול סיכונים</h3></div>
     </div>
   </section>
 
