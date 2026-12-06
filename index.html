@@ -621,25 +621,6 @@ body.idle .navbtn { opacity: 0; pointer-events: none; }
     <div class="summary" id="summary">שאלה שתשאלו את עצמכם: <b>האם יש לכם מישהו שרואה את התמונה המלאה?</b></div>
   </section>
 
-  <!-- ===================== NUMBER — half a percent ===================== -->
-  <section class="slide number" id="number" data-mood="4">
-    <div class="head rise" style="--d:0">
-      <h1 class="grad-text">אותו כסף. תוצאה אחרת.</h1>
-      <p>כמה זה כבר יכול לשנות?</p>
-    </div>
-    <div class="deposit rise" style="--d:.4">סכום התחלתי מופקד: <b>500,000 ₪</b>, ל-<b>20 שנה</b></div>
-    <div class="bars">
-      <div class="bar-col"><div class="bar-val"><span class="count" data-to="2008472">0</span> ₪</div><div class="bar" data-h="370"></div><div class="bar-lbl"><b>7.2%</b>מסלול כללי*</div></div>
-      <div class="bar-col"><div class="bar-val"><span class="count" data-to="1095562">0</span> ₪</div><div class="bar b2" data-h="202"></div><div class="bar-lbl"><b>4%</b>פיקדון בבנק*</div></div>
-    </div>
-    <div class="diff glass">
-      <div class="lbl">ההפרש</div>
-      <div class="big"><span class="count" data-to="912910">0</span> <span class="cur">₪</span></div>
-      <div class="sub">מאותו סכום התחלתי</div>
-    </div>
-    <div class="footnote">* תשואה ממוצעת לשנה: מסלול כללי ב-27 השנים האחרונות, פיקדון בבנק 4%. ריבית דריבית שנתית, לפני מס ודמי ניהול.<br>המחשה בלבד. תשואת עבר אינה מעידה על תשואה בעתיד, ואין לראות בכך המלצה.</div>
-  </section>
-
   <!-- ===================== MONTHLY — same comparison, monthly deposits ===================== -->
   <section class="slide number" id="monthly" data-mood="4">
     <div class="head rise" style="--d:0">
@@ -991,7 +972,6 @@ const steps = {
     $('why').querySelectorAll('.path-card')[i].classList.add('lit');
     if (i === 2) $('pathLine').style.transform = 'scaleX(1)';
   }),
-  number: [growBars('number'), showDiff('number')],
   monthly: [growBars('monthly'), showDiff('monthly')],
   questions: [punch('questions')],
   players: [() => $('playersRow').classList.add('focus'), punch('players')],
@@ -1004,7 +984,6 @@ const steps = {
 const clearPunch = id => $(id).querySelector('.punch').classList.remove('on');
 const resets = {
   why: () => { $('why').querySelectorAll('.path-card').forEach(c => c.classList.remove('lit')); $('pathLine').style.transform = ''; },
-  number: resetCompare('number'),
   monthly: resetCompare('monthly'),
   questions: () => clearPunch('questions'),
   players: () => { $('playersRow').classList.remove('focus'); clearPunch('players'); },
